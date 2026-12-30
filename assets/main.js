@@ -441,14 +441,24 @@ function renderCartInto(ids) {
   const totalEl = document.getElementById(ids.total);
   if (totalEl) totalEl.textContent = `£${cartTotal(cart).toFixed(2)}`;
 
+  // Everything goes to checkout for a quote, except Leavers items (10 minimum), which are still sent on WhatsApp.
+  const leaversItems = cart.filter(isLeaversItem);
+  const checkoutBtn = document.getElementById(ids.checkoutBtn);
+  if (checkoutBtn) checkoutBtn.style.display = cart.length > leaversItems.length ? "" : "none";
   const sendBtn = document.getElementById(ids.whatsappBtn);
-  if (sendBtn) sendBtn.href = whatsappLink(buildCartMessage(cart));
+  if (sendBtn) {
+    sendBtn.style.display = leaversItems.length ? "" : "none";
+    sendBtn.textContent = "Send Leavers items on WhatsApp";
+    sendBtn.href = whatsappLink(buildCartMessage(leaversItems));
+  }
 }
+
+const isLeaversItem = (item) => String(item.title || "").startsWith("Leavers");
 
 function renderCartPage() {
   renderCartInto({
     list: "cart-list", empty: "cart-empty", summary: "cart-summary",
-    total: "cart-total", whatsappBtn: "cart-whatsapp-btn",
+    total: "cart-total", whatsappBtn: "cart-whatsapp-btn", checkoutBtn: "cart-checkout-btn",
     leaversBox: "leavers-details-box", leaversContent: "leavers-details-content"
   });
 }
@@ -456,7 +466,7 @@ function renderCartPage() {
 function renderCartDrawer() {
   renderCartInto({
     list: "drawer-cart-list", empty: "drawer-cart-empty", summary: "drawer-cart-summary",
-    total: "drawer-cart-total", whatsappBtn: "drawer-cart-whatsapp-btn",
+    total: "drawer-cart-total", whatsappBtn: "drawer-cart-whatsapp-btn", checkoutBtn: "drawer-cart-checkout-btn",
     leaversBox: "drawer-leavers-details-box", leaversContent: "drawer-leavers-details-content"
   });
 }
@@ -488,7 +498,8 @@ function handleSendCart(e) {
   if (link.dataset.busy) return;
   e.preventDefault();
 
-  const cart = getCart();
+  const cart = getCart().filter(isLeaversItem);
+  const rest = getCart().filter((item) => !isLeaversItem(item));
   const leavers = getLeaversDetails();
   const pendingCount = cart.filter(item => item.pendingImage).length +
     (leavers.pendingLogo ? 1 : 0) + (leavers.pendingDocs ? 1 : 0);
@@ -511,7 +522,7 @@ function handleSendCart(e) {
         }
         delete item.pendingImage;
       }
-      saveCart(cart);
+      saveCart([...cart, ...rest]);
 
       if (leavers.pendingLogo) {
         const file = await getPendingFile(leavers.pendingLogo.id);
@@ -534,7 +545,7 @@ function handleSendCart(e) {
       window.open(whatsappLink(buildCartMessage(cart)), "_blank", "noopener");
 
       setTimeout(() => {
-        saveCart([]);
+        saveCart(rest);
         window.location.href = rootPath("thank-you.html");
       }, 400);
     })
@@ -725,6 +736,7 @@ function initCartDrawer() {
           <span>Total</span>
           <span id="drawer-cart-total">£0.00</span>
         </div>
+        <a id="drawer-cart-checkout-btn" class="add-to-cart-btn" href="${rootPath("checkout.html")}" style="display:none; width:100%; justify-content:center; background:#16202e; color:#fff; border-color:#16202e; text-decoration:none;">Send for quote</a>
         <a id="drawer-cart-whatsapp-btn" class="whatsapp-btn whatsapp-btn--large" href="#" target="_blank" rel="noopener" onclick="handleSendCart(event)" style="width:100%; justify-content:center;">Send My Cart on WhatsApp</a>
         <button class="clear-cart-btn" type="button" onclick="clearCart()">Empty Cart</button>
       </div>

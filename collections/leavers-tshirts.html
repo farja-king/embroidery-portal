@@ -24,7 +24,7 @@
                    "@type":  "Offer",
                    "url":  "https://embroidery.click/collections/leavers-tshirts.html",
                    "priceCurrency":  "GBP",
-                   "price":  "10.00",
+                   "price":  "12.00",
                    "availability":  "https://schema.org/MadeToOrder",
                    "shippingDetails":  {
                                            "@type":  "OfferShippingDetails",
@@ -105,7 +105,7 @@
     <h1>Leavers T-Shirt</h1>
     <div style="color:#6b6459; font-size:0.9rem; margin-bottom:0.25rem;">140&ndash;145 gsm</div>
     <div class="code"><span id="style-code">SS12</span> &mdash; <span id="colour-name">Black</span></div>
-    <div class="price">£10.00 per t-shirt</div>
+    <div class="price">From £12.00 per t-shirt</div>
     <p style="color:#6b6459; font-size:0.9rem;">Includes a full back leavers design. Optional left chest printed school logo. This is a guide price for a quote &mdash; we'll confirm your final total based on quantity and options. Adult sizes are style SS12; kids sizes are style SS12B &mdash; same 20 colours across both.</p>
 
     <div class="sizing-guide-link"><a id="sizing-guide-btn" href="../assets/sizing-guides/ss12.pdf" target="_blank" rel="noopener">Download Sizing Guide</a></div>
@@ -122,8 +122,7 @@
           <option>5-6</option>
           <option>7-8</option>
           <option>9-11</option>
-          <option>12-13</option>
-          <option>14-15</option>
+          <option>12</option>
         </optgroup>
         <optgroup label="Adult (SS12)">
           <option selected>S</option>
@@ -205,7 +204,6 @@
       <li>Print colour: White or Black only</li>
       <li>Optional: left chest printed school logo</li>
       <li>Signed proof required before production</li>
-      <li>Turnaround: 14 days from proof approval</li>
       <li>Faults/incorrect items: report within 48 hours</li>
       <li>No sleeve printing offered</li>
     </ul>
@@ -281,7 +279,7 @@
   </div>
 </footer>
 
-<script src="../assets/main.js?v=13"></script>
+<script src="../assets/main.js?v=14"></script>
 <script>
   // SS12 (adult) and SS12B (kids) share the exact same 20 colours and codes —
   // one shared swatch list, with the image and style code swapping between
@@ -309,8 +307,6 @@
     { name: "Yellow", code: "YEL" }
   ];
 
-  const KIDS_SIZES = ["3-4", "5-6", "7-8", "9-11", "12-13", "14-15"];
-
   function buildImgUrl(style, code) {
     return `https://www.fullcollection.com/storage/phoenix/2026/Phoenix%20All%20Images/Fruit%20of%20the%20Loom/Product%20Images/${style}/ProductCarouselMain/${style}%20${code}%20FRONT.jpg`;
   }
@@ -328,11 +324,11 @@
   let colourChosen = false;
 
   function currentStyle() {
-    return KIDS_SIZES.includes(sizeSelect.value) ? "SS12B" : "SS12";
+    return LEAVERS_TSHIRT_KIDS_SIZES.includes(sizeSelect.value) ? "SS12B" : "SS12";
   }
 
   function updatePrice() {
-    const price = KIDS_SIZES.includes(sizeSelect.value) ? 10 : 12;
+    const price = leaversTshirtPrice(sizeSelect.value);
     priceEl.textContent = `£${price.toFixed(2)} per t-shirt`;
   }
 

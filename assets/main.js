@@ -605,7 +605,7 @@ const LEAVERS_FIELD_LABELS = {
   "leavers-year": "Leavers Year",
   "names-in-year": "Names inside year",
   "print-colour": "Print colour",
-  "school-crest": "Logo to left chest (included)",
+  "school-crest": "School crest to left chest",
   "school-group": "School/Group",
   "order-notes": "Notes",
   "logoUrl": "Logo",

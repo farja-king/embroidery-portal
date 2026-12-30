@@ -1917,3 +1917,77 @@ body.cart-drawer-locked { overflow: hidden; }
   nav.main-nav::-webkit-scrollbar { display: none; }
   nav.main-nav > a { white-space: nowrap; }
 }
+
+/* --- Leavers male/female picture slider ---------------------------------- */
+
+.photo-slider { position: relative; }
+.photo-slider[hidden] { display: none; }
+.photo-slider-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.photo-slider-track::-webkit-scrollbar { display: none; }
+.photo-slider-track img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.product-image .photo-slider-track img { aspect-ratio: 543 / 365; object-fit: cover; padding: 0; }
+
+.photo-slider-btn {
+  z-index: 2;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1c1a17;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.photo-slider-btn--prev { left: 0.5rem; }
+.photo-slider-btn--next { right: 0.5rem; }
+
+.photo-slider-dots {
+  z-index: 2;
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.45rem;
+}
+.photo-slider-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+.photo-slider-dot.is-active { background: #fff; }
+
+.photo-slider-back {
+  margin-top: 0.6rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.photo-slider-back[hidden] { display: none; }
+
+.mockup-note {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.mockup-note[hidden] { display: none; }

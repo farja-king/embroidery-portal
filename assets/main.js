@@ -880,3 +880,58 @@ renderCartUI();
 initCategoryCarousel();
 initScrollReveal();
 initStickyHeader();
+
+
+// ---- Leavers male/female picture slider ----
+// Swipe, or use the arrows and dots. On product pages, picking a colour
+// swaps the slider for that colour's photo until the customer goes back.
+function initPhotoSliders() {
+  document.querySelectorAll(".photo-slider").forEach(slider => {
+    const track = slider.querySelector(".photo-slider-track");
+    const count = track.children.length;
+    const dots = document.createElement("div");
+    dots.className = "photo-slider-dots";
+    const current = () => Math.round(track.scrollLeft / track.clientWidth) || 0;
+    const go = i => track.scrollTo({ left: ((i + count) % count) * track.clientWidth, behavior: "smooth" });
+    const mark = () => [...dots.children].forEach((d, i) => d.classList.toggle("is-active", i === current()));
+
+    function button(className, label, text, target) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = className;
+      b.setAttribute("aria-label", label);
+      b.textContent = text;
+      b.addEventListener("click", e => {
+        // Inside a product card, don't follow the card's link.
+        e.preventDefault();
+        e.stopPropagation();
+        go(target());
+      });
+      return b;
+    }
+
+    slider.appendChild(button("photo-slider-btn photo-slider-btn--prev", "Previous picture", "\u2039", () => current() - 1));
+    slider.appendChild(button("photo-slider-btn photo-slider-btn--next", "Next picture", "\u203a", () => current() + 1));
+    for (let i = 0; i < count; i++) {
+      dots.appendChild(button("photo-slider-dot", "Picture " + (i + 1), "", () => i));
+    }
+    slider.appendChild(dots);
+    track.addEventListener("scroll", mark, { passive: true });
+    mark();
+  });
+
+  const photo = document.getElementById("product-photo");
+  const slider = document.querySelector(".product-image .photo-slider");
+  const back = document.querySelector(".photo-slider-back");
+  if (!photo || !slider || !back) return;
+  const showColour = on => {
+    slider.hidden = on;
+    photo.hidden = !on;
+    back.hidden = !on;
+    const note = document.querySelector(".product-image .mockup-note");
+    if (note) note.hidden = on;
+  };
+  new MutationObserver(() => showColour(true)).observe(photo, { attributes: true, attributeFilter: ["src"] });
+  back.addEventListener("click", () => showColour(false));
+}
+document.addEventListener("DOMContentLoaded", initPhotoSliders);

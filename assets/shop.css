@@ -1,0 +1,27 @@
+/* checkout.html and account.html */
+.shop { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+.shop.narrow { max-width: 760px; }
+.shop .lead { color: #6b6459; }
+.shop .cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.shop .cols[hidden], .shop [hidden] { display: none; }
+.shop .box { background: #fff; border: 1px solid #e2d9c8; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.shop .box h3 { margin: 0 0 .6rem; font-size: 1.05rem; }
+.shop .warn { border-color: #c08a2c; background: #fff8ea; }
+.shop .sticky { position: sticky; top: 1rem; }
+.shop .row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.shop .total { border-top: 1px solid #e2d9c8; margin-top: .5rem; padding-top: .5rem; font-weight: 600; font-size: 1.15rem; }
+.shop .small { font-size: .85rem; color: #6b6459; }
+.shop .grid { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.shop .wide { grid-column: 1 / -1; }
+.shop .f { display: block; font-size: .9rem; }
+.shop .f em { color: #8b8378; font-style: normal; font-size: .8rem; }
+.shop input:not([type=checkbox]):not([type=radio]), .shop select, .shop textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .55rem .6rem; border: 1px solid #cfc5b1; border-radius: 6px; background: #fff; }
+.shop .check { display: flex; gap: .5rem; align-items: center; margin: .35rem 0; }
+.shop .missing, .shop input.missing:not([type=checkbox]) { border-color: #b3261e; box-shadow: 0 0 0 1px #b3261e; }
+.shop .error { color: #b3261e; font-size: .9rem; margin-bottom: .6rem; }
+.shop .send { width: 100%; background: #8a672a; color: #fff; border: 0; border-radius: 8px; padding: .8rem; font: inherit; font-weight: 600; cursor: pointer; margin-top: .4rem; }
+.shop .send:disabled { opacity: .6; cursor: default; }
+.shop .link { background: none; border: 0; color: #8a672a; text-decoration: underline; font: inherit; cursor: pointer; }
+.shop .btn { display: inline-block; background: #8a672a; color: #fff; border-radius: 6px; padding: .4rem .9rem; text-decoration: none; margin-right: .6rem; }
+.shop .hp { position: absolute; left: -5000px; width: 1px; }
+@media (max-width: 800px) { .shop .cols { grid-template-columns: 1fr; } .shop .sticky { position: static; } }

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.fullcollection.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Send for quote – Crystal Custom Embroidery of Raunds</title>
+<meta property="og:site_name" content="Crystal Custom Embroidery of Raunds">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css?v=5">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/shop.css?v=1">
+</head>
+<body>
+<div class="announcement-bar" id="announcement-bar">Embroidery, printing &amp; digitising — made in Raunds, Northamptonshire</div>
+
+
+<header class="site-header">
+  <a href="index.html" class="logo">Crystal Custom Embroidery<small>Raunds · Northamptonshire</small></a>
+  <nav class="main-nav">
+    <a href="collections/custom-tshirts.html">T-Shirts</a>
+    <a href="collections/polos-category.html">Polos</a>
+    <a href="collections/hoodies-sweatshirts-category.html">Hoodies</a>
+    <a href="collections/fleeces-category.html">Fleeces</a>
+    <a href="collections/gilets-jackets-category.html">Gilets &amp; Jackets</a>
+    <a href="collections/legs-category.html">Legs</a>
+    <a href="collections/headwear-category.html">Headwear</a>
+    <a href="collections/hospitality-category.html">Hospitality</a>
+    <a href="collections/leavers-category.html">Leavers</a>
+    <a href="faq.html">FAQ</a>
+  </nav>
+  <a href="cart.html" class="cart-icon" aria-label="View cart">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <span id="cart-count" class="cart-badge">0</span>
+  </a>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Home</a> / Send for quote</div>
+
+<main class="shop">
+  <h2>Send for quote</h2>
+  <p class="lead">Nothing to pay now. We check your logo first, then send you a quote to approve.</p>
+  <div id="empty" class="box" hidden>Your cart is empty. Browse the range using the menu above and add what you like.</div>
+  <div id="done" class="box" hidden>
+    <h3>Thank you, we've got your request <span id="done-ref"></span></h3>
+    <p>You haven't been charged. We've emailed you a copy. We'll check your logo and send your quote, and may need to talk to you first.</p>
+    <p><a href="account.html">Go to my account</a></p>
+  </div>
+  <form id="form" class="cols" novalidate hidden>
+    <div>
+      <div id="leavers-note" class="box warn" hidden>Leavers items have a 10 item minimum, so send those from <a href="cart.html">your cart</a> on WhatsApp. They are not included here.</div>
+      <div id="lines"></div>
+      <div class="box">
+        <h3>Your logo</h3>
+        <input id="logo" type="file" accept=".jpg,.jpeg,.png,.pdf">
+        <p class="small">JPG, PNG or PDF, under 15MB. Used for every item that doesn't already have its own design.</p>
+        <label class="check"><input id="have-logo" type="checkbox"> You already have my logo</label>
+      </div>
+      <div class="box">
+        <h3>Delivery</h3>
+        <label class="check"><input type="radio" name="delivery" value="collect" checked> Collect from Raunds, free</label>
+        <label class="check"><input type="radio" name="delivery" value="post"> Post to me, £7.99</label>
+      </div>
+      <div class="box">
+        <h3>Your details</h3>
+        <div class="grid">
+          <label class="f wide" for="name"><span>Name</span><input id="name" type="text" autocomplete="name" maxlength="150"></label>
+          <label class="f " for="email"><span>Email</span><input id="email" type="email" autocomplete="email" maxlength="150"></label>
+          <label class="f " for="phone"><span>Phone number</span><input id="phone" type="tel" autocomplete="tel" maxlength="150"></label>
+          <label class="f wide" for="address_1"><span>Address</span><input id="address_1" type="text" autocomplete="address-line1" maxlength="150"></label>
+          <label class="f wide" for="address_2"><span>Address line 2 <em>optional</em></span><input id="address_2" type="text" autocomplete="address-line2" maxlength="150"></label>
+          <label class="f " for="city"><span>Town or city</span><input id="city" type="text" autocomplete="address-level2" maxlength="150"></label>
+          <label class="f " for="postcode"><span>Postcode</span><input id="postcode" type="text" autocomplete="postal-code" maxlength="150"></label>
+          <label class="f wide" for="needed_by"><span>Date you need it by <em>optional</em></span><input id="needed_by" type="date" autocomplete="" maxlength="150"></label>
+          <label class="f wide" for="notes"><span>Notes <em>optional</em></span><textarea id="notes" rows="3" maxlength="2000"></textarea></label>
+        </div>
+        <input id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+    </div>
+    <aside>
+      <div class="box sticky">
+        <div class="row"><span>Garments</span><span id="s-garments"></span></div>
+        <div class="row"><span id="s-setup-label">New logo setup</span><span id="s-setup"></span></div>
+        <div class="row"><span>Postage and packing</span><span id="s-postage"></span></div>
+        <div class="row total"><span>Estimated total</span><span id="s-total"></span></div>
+        <p class="small">Nothing to pay now. Not every image can be embroidered exactly as it looks, so we may need to talk to you. 14 day turnaround from approval and payment, unless agreed in advance.</p>
+        <div id="error" class="error" role="alert" hidden></div>
+        <button id="send" class="send" type="submit">Send for quote</button>
+      </div>
+    </aside>
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Crystal Custom Embroidery</h3>
+        <p>Family-run embroidery, printing and digitising in Raunds, Northamptonshire. Every order is proofed before production and finished in-store.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="collections/custom-tshirts.html">T-Shirts</a></li>
+          <li><a href="collections/polos-category.html">Polos</a></li>
+          <li><a href="collections/hoodies-sweatshirts-category.html">Hoodies &amp; Sweatshirts</a></li>
+          <li><a href="collections/fleeces-category.html">Fleeces</a></li>
+          <li><a href="collections/gilets-jackets-category.html">Gilets &amp; Jackets</a></li>
+          <li><a href="collections/legs-category.html">Legs</a></li>
+          <li><a href="collections/headwear-category.html">Headwear</a></li>
+          <li><a href="collections/hospitality-category.html">Hospitality</a></li>
+          <li><a href="collections/leavers-category.html">Leavers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul>
+          <li>26 Grove St, Raunds</li>
+          <li>Wellingborough NN9 6DS</li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=26+Grove+St+Raunds+Wellingborough+NN9+6DS" target="_blank" rel="noopener">Get directions</a></li>
+          <li><a href="https://wa.me/447530576197" target="_blank" rel="noopener">WhatsApp 07530 576197</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="faq.html">Frequently asked questions</a></li>
+          <li><a href="shipping-policy.html">Shipping</a></li>
+          <li><a href="refund-policy.html">Returns &amp; refunds</a></li>
+          <li><a href="cart.html">Your cart</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Crystal Custom Embroidery of Raunds. All work carried out in-store.</span>
+      <div class="legal-links">
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms-of-service.html">Terms</a>
+        <a href="shipping-policy.html">Shipping</a>
+        <a href="refund-policy.html">Refunds</a>
+        <a href="cookie-policy.html">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/main.js?v=8"></script>
+<script src="assets/checkout.js?v=1"></script>
+</body>
+</html>

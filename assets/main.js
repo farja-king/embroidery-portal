@@ -234,9 +234,21 @@ function initProductCardCarousels() {
 // ---- Cart ----
 const CART_KEY = "embroideryClickCart";
 
+// Leavers hoodie price, the same as the school offer: ages up to 12 are £20, XS and above are £24.
+// Both include the left chest logo.
+const LEAVERS_HOODIE_ADULT_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
+const leaversHoodiePrice = (size) => (LEAVERS_HOODIE_ADULT_SIZES.includes(size) ? 24 : 20);
+
+// Hoodies already sitting in a cart from before get today's price and size name.
+function currentCartItem(item) {
+  if (item.title !== "Leavers Hoodie") return item;
+  const size = item.size === "12-13" ? "12" : item.size;
+  return { ...item, size, price: leaversHoodiePrice(size) };
+}
+
 function getCart() {
   try {
-    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    return (JSON.parse(localStorage.getItem(CART_KEY)) || []).map(currentCartItem);
   } catch (e) {
     return [];
   }
@@ -593,7 +605,7 @@ const LEAVERS_FIELD_LABELS = {
   "leavers-year": "Leavers Year",
   "names-in-year": "Names inside year",
   "print-colour": "Print colour",
-  "school-crest": "School crest to left chest",
+  "school-crest": "Logo to left chest (included)",
   "school-group": "School/Group",
   "order-notes": "Notes",
   "logoUrl": "Logo",

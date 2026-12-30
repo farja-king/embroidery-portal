@@ -928,6 +928,8 @@ function initPhotoSliders() {
     slider.hidden = on;
     photo.hidden = !on;
     back.hidden = !on;
+    const note = document.querySelector(".product-image .mockup-note");
+    if (note) note.hidden = on;
   };
   new MutationObserver(() => showColour(true)).observe(photo, { attributes: true, attributeFilter: ["src"] });
   back.addEventListener("click", () => showColour(false));

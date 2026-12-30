@@ -1983,3 +1983,11 @@ body.cart-drawer-locked { overflow: hidden; }
   cursor: pointer;
 }
 .photo-slider-back[hidden] { display: none; }
+
+.mockup-note {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.mockup-note[hidden] { display: none; }

@@ -239,11 +239,16 @@ const CART_KEY = "embroideryClickCart";
 const LEAVERS_HOODIE_ADULT_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
 const leaversHoodiePrice = (size) => (LEAVERS_HOODIE_ADULT_SIZES.includes(size) ? 24 : 20);
 
-// Hoodies already sitting in a cart from before get today's price and size name.
+// Leavers t-shirt price: ages up to 12 are £12, adult sizes (S and above) are £15.
+const LEAVERS_TSHIRT_KIDS_SIZES = ["3-4", "5-6", "7-8", "9-11", "12"];
+const leaversTshirtPrice = (size) => (LEAVERS_TSHIRT_KIDS_SIZES.includes(size) ? 12 : 15);
+
+// Hoodies and t-shirts already sitting in a cart from before get today's price and size name.
 function currentCartItem(item) {
-  if (item.title !== "Leavers Hoodie") return item;
+  const priceFor = { "Leavers Hoodie": leaversHoodiePrice, "Leavers T-Shirt": leaversTshirtPrice }[item.title];
+  if (!priceFor) return item;
   const size = item.size === "12-13" ? "12" : item.size;
-  return { ...item, size, price: leaversHoodiePrice(size) };
+  return { ...item, size, price: priceFor(size) };
 }
 
 function getCart() {
